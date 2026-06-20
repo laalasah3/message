@@ -1,0 +1,259 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Father's Day ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(
+        135deg,
+        #51E2F5,
+        #9DF9EF,
+        #FFA8B6
+    );
+    overflow:hidden;
+    position:relative;
+}
+
+.card{
+    width:90%;
+    max-width:650px;
+    background:rgba(237,247,246,0.92);
+    backdrop-filter:blur(12px);
+    border-radius:30px;
+    padding:40px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(162,128,137,0.25);
+    animation:float 4s ease-in-out infinite;
+    z-index:10;
+}
+
+.dad-photo{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    object-fit:cover;
+    border:6px solid #FFA8B6;
+    box-shadow:0 8px 25px rgba(0,0,0,0.15);
+    margin-bottom:15px;
+}
+
+.hero-text{
+    color:#A28089;
+    margin-bottom:10px;
+}
+
+h1{
+    color:#A28089;
+    margin-bottom:20px;
+    font-size:2.5rem;
+}
+
+.message{
+    color:#6d5b61;
+    line-height:1.8;
+    font-size:1.05rem;
+    min-height:220px;
+}
+
+button{
+    margin-top:20px;
+    background:#FFA8B6;
+    color:white;
+    border:none;
+    padding:15px 30px;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:1rem;
+    font-weight:600;
+    transition:.3s;
+}
+
+button:hover{
+    background:#51E2F5;
+    transform:scale(1.08);
+}
+
+#specialMessage{
+    margin-top:25px;
+    color:#A28089;
+    font-size:1.15rem;
+    font-weight:bold;
+    line-height:1.7;
+}
+
+.star{
+    position:absolute;
+    color:white;
+    opacity:.8;
+    animation:fall linear infinite;
+}
+
+#typewriter::after{
+    content:"|";
+    animation:blink .8s infinite;
+    color:#A28089;
+}
+
+@keyframes blink{
+    50%{
+        opacity:0;
+    }
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px);
+    }
+    to{
+        transform:translateY(110vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <img src="C:\Users\laala\OneDrive\Pictures\dad.jpeg" alt="Dad Photo" class="dad-photo">
+
+    <h2 class="hero-text">My Hero ❤️</h2>
+
+    <h1>Happy Father's Day</h1>
+
+    <p id="typewriter" class="message"></p>
+
+    <button onclick="showGift()">
+        Open Your Gift 🎁
+    </button>
+
+    <p id="specialMessage"></p>
+
+</div>
+
+<audio id="bgMusic">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// TYPEWRITER MESSAGE
+
+const text = `
+Dear Dad,
+Thank you for always being there for me, for your support, and all sacrifices you've made without ever asking for anything in return.
+No matter where life takes me,
+I will always be proud to be your daughter.
+Happy Father's Day ❤️
+`;
+
+let index = 0;
+
+function typeWriter(){
+
+    if(index < text.length){
+
+        document.getElementById("typewriter").innerHTML +=
+            text.charAt(index) === "\n"
+            ? "<br>"
+            : text.charAt(index);
+
+        index++;
+
+        setTimeout(typeWriter,40);
+    }
+}
+
+window.onload = () => {
+    typeWriter();
+};
+
+// GIFT MESSAGE
+
+function typeGiftMessage(message){
+
+    let i = 0;
+
+    const target =
+        document.getElementById("specialMessage");
+
+    target.innerHTML = "";
+
+    function typing(){
+
+        if(i < message.length){
+
+            target.innerHTML += message.charAt(i);
+
+            i++;
+
+            setTimeout(typing,35);
+        }
+    }
+
+    typing();
+}
+
+function showGift(){
+
+    document.getElementById("bgMusic").play();
+
+    typeGiftMessage(
+        "💙 Thank you for always believing in me, supporting me, and loving me unconditionally. I am lucky to have you as my Dad. Happy Father's Day! 💙"
+    );
+}
+
+// FALLING STARS
+
+for(let i=0;i<40;i++){
+
+    let star = document.createElement("div");
+
+    star.classList.add("star");
+
+    star.innerHTML = "⭐";
+
+    star.style.left =
+        Math.random()*100 + "vw";
+
+    star.style.fontSize =
+        (Math.random()*18+12)+"px";
+
+    star.style.animationDuration =
+        (Math.random()*6+5)+"s";
+
+    star.style.animationDelay =
+        Math.random()*5+"s";
+
+    document.body.appendChild(star);
+}
+
+</script>
+
+</body>
+</html>
+```
